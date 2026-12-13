@@ -7,7 +7,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+
     steps:
       - uses: actions/checkout@v4
 
@@ -16,14 +17,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - name: Prepare Android SDK
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Unpack project
         run: unzip -o UlyaTV-source.zip
 
       - name: Build APK
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
           cd UlyaTV
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
